@@ -2,6 +2,8 @@
 
 **An open Persian (Farsi) text-to-speech model, trained on one laptop.** Type Farsi or Finglish (also called Pinglish, Farsi in English letters) and hear it in a natural voice.
 
+**[Try it in your browser](https://huggingface.co/spaces/shayanushani/bolbol)**, with nothing to install.
+
 - **Natural:** I graded 100 test clips myself, and 97% were Good or Excellent. [Every clip is here](test), so you can judge for yourself.
 - **Types like people text:** Finglish works. It knows 1,000+ words and phrases that I personally curated, and 50,000+ more words from open Farsi text, and it sounds out anything new.
 - **Private:** It runs on your own computer, even with the internet off.

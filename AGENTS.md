@@ -14,7 +14,7 @@ For AI coding agents. Everything you need to decide whether to use this repo, an
 | **Sizes** | `large` (default, ~2.6 GB). `medium` (~235 MB) is a lighter, lower quality version |
 | **Model page** | [`shayanushani/bolbol-tts-persian`](https://huggingface.co/shayanushani/bolbol-tts-persian) on Hugging Face. Large is the main model, and medium is in its [`medium` folder](https://huggingface.co/shayanushani/bolbol-tts-persian/tree/main/medium) |
 | **Needs** | Python 3.11. Large was tested only on an M4 Max Mac with 48 GB. Medium runs on a laptop processor |
-| **Speed** | To make 10 seconds of speech on an M4 Max, large takes 20 seconds or less on the graphics chip, and medium takes 2 seconds or less on the processor. Other machines not measured |
+| **Speed** | To make 10 seconds of speech on an M4 Max, large takes ~20 seconds on the graphics chip, and medium takes ~2 seconds on the processor. Other machines not measured |
 | **License** | Apache 2.0. Commercial use is fine. Large must keep the Chatterbox notice (MIT). Medium must credit Kyutai (CC BY 4.0) |
 | **Training speech** | ~200 hours, from ManaTTS, Common Voice, Neyshekar, and GPTInformal, all CC0. Medium used 210 hours of the same four, plus 14 made by large |
 | **Worth double-checking** | The linking "e" and slang. Scores are in `docs/RESULTS.md` |

@@ -26,7 +26,7 @@ def find_model(size):
             raise FileNotFoundError(f"no {size} model in {folder}")
         return folder
     from huggingface_hub import snapshot_download
-    from huggingface_hub.errors import RepositoryNotFoundError
+    from huggingface_hub.errors import LocalEntryNotFoundError, RepositoryNotFoundError
 
     # large is the page itself, medium is a folder inside it: fetch only the one asked for
     only = {"allow_patterns": ["medium/*"]} if size == "medium" else {"ignore_patterns": ["medium/*", "samples/*"]}
@@ -39,7 +39,7 @@ def find_model(size):
         if folder is None or not all((folder / name).exists() for name in NEEDED[size]):  # first time, or a download that stopped halfway
             folder = Path(snapshot_download(PAGE, **only)) / inside
         return folder
-    except RepositoryNotFoundError:
+    except (LocalEntryNotFoundError, RepositoryNotFoundError):  # no such page, or no internet
         raise RuntimeError(f"Couldn't find the model page: https://huggingface.co/{PAGE}\nCheck your connection and try again.") from None
 
 

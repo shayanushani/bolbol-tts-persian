@@ -254,7 +254,7 @@ class Finglish:
                 if y: c[c.index(y)] = y._replace(stem=x.stem)
                 if not y or x.cost < y.cost - 2: c.append(x)
         if not c or min(x.cost for x in c) > self.SURE:
-            if self.fallback: c = c + [Cand(f, f, "", 0, 1.0 + i, None if self.uni(f)[0] else -15.5, "elektito") for i, f in enumerate(self.fallback(w))]
+            if self.fallback: c = c + [Cand(f, f, "", 0, 1.0 + i, None if self.uni(f)[0] else -15.5, "fallback") for i, f in enumerate(self.fallback(w))]
             elif self.speller: c = c + self._two(w) + self.spell(w)
         return c or [Cand(w, w, "", 0, 0, -20, "as typed")]
     def lp(self, prev, c):          # a word with a new ending is at least as likely as its stem here, less the cost of the ending
