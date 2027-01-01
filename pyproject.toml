@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bolbol"
+version = "0.1.0"
+description = "An open Persian (Farsi) text-to-speech model with Finglish typing."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "chatterbox-tts==0.1.7",
+    "setuptools<81",  # the watermark package needs a part that newer versions dropped
+    "huggingface-hub>=0.23",
+    "sentencepiece>=0.2",
+]
+
+[project.scripts]
+bolbol = "bolbol.cli:main"
+bolbol-voice = "bolbol.newvoice:main"
+bolbol-check = "bolbol.check:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
